@@ -1,0 +1,20 @@
+﻿namespace Ebenia.Models
+{
+    public class Category
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public string Description { get; set; }
+        public DateOnly ceate_at { get; set; }
+
+    }
+}
+
+/*
+ CATEGORY
+------------------------
+PK id_category
+name
+description
+created_at
+ */
