@@ -236,6 +236,9 @@ namespace Ebenia.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("text");
@@ -250,12 +253,9 @@ namespace Ebenia.Migrations
                     b.Property<long>("Quantity")
                         .HasColumnType("bigint");
 
-                    b.Property<int>("categorieId")
-                        .HasColumnType("integer");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("categorieId");
+                    b.HasIndex("CategoryId");
 
                     b.ToTable("Products");
                 });
@@ -461,7 +461,7 @@ namespace Ebenia.Migrations
                 {
                     b.HasOne("Ebenia.Models.Category", "categorie")
                         .WithMany()
-                        .HasForeignKey("categorieId")
+                        .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
