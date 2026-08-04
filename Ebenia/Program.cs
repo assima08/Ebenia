@@ -1,4 +1,23 @@
+using DotNetEnv;
+using Ebenia.Data;
+using Microsoft.EntityFrameworkCore;
+
+
+Env.Load();   // reads .env and injects into process environment variables
+
 var builder = WebApplication.CreateBuilder(args);
+
+//configuration env
+var connectionString =
+    $"Host={Environment.GetEnvironmentVariable("DB_HOST")};" +
+    $"Port={Environment.GetEnvironmentVariable("DB_PORT")};" +
+    $"Database={Environment.GetEnvironmentVariable("DB_NAME")};" +
+    $"Username={Environment.GetEnvironmentVariable("DB_USER")};" +
+    $"Password={Environment.GetEnvironmentVariable("DB_PASSWORD")}";
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(connectionString));
+
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
