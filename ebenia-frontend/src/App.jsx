@@ -1,15 +1,21 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
-
+import { useEffect, useState } from 'react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import Footer from './components/Footer';
+import CategoryBanner from './components/CategoryBanner';
+import CategoriesList from './pages/admin/CategoriesList';
 function App() {
-  const [count, setCount] = useState(0)
-
+  
   return (
-      <h1 className="text-3xl font-bold text-blue-600">Ça marche !</h1>
-     )
+    
+    <section>
+      <Navbar/>
+      <Hero/>
+      <CategoryBanner/>
+      <CategoriesList />
+      <Footer/>
+    </section>
+  );
 }
 
-export default App
+export default App;

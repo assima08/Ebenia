@@ -22,8 +22,22 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+//connexion a react
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowReactApp", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173")
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
+
 var app = builder.Build();
 
+app.UseStaticFiles();
+
+app.UseCors("AllowReactApp");
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
